@@ -1,0 +1,4 @@
+Người dùng phải đăng nhập lại sau 30 giây vì thời gian hết hạn của Access Token được cấu hình là:
+private final long ACCESS_TOKEN_EXPIRATION_MS = TimeUnit.SECONDS.toMillis(30);
+Dòng code này đặt thời hạn token chỉ **30 giây** (30.000 ms). Khi quá 30 giây, token hết hạn và phương thức `validateToken()` sẽ trả về `false`, khiến hệ thống yêu cầu người dùng đăng nhập lại.
+Trong khi đó, yêu cầu nghiệp vụ là Access Token phải có thời hạn **15 phút** (900.000 ms). Vì vậy, nguyên nhân gốc rễ là **cấu hình thời gian hết hạn của Access Token không đúng với yêu cầu**, dẫn đến token hết hạn quá nhanh và làm giảm trải nghiệm người dùng.
